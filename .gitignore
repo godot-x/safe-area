@@ -2,8 +2,6 @@
 .godot/
 /android/
 /build/
-*.uid
-*.import
 
 # OS files
 .DS_Store
@@ -15,3 +13,7 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Packaging
+/godotx_safe_area/
+/*.zip

@@ -1,6 +1,6 @@
-@icon("./safe_area_x.svg")
+@icon("./godotx_safe_area.svg")
 @tool
-class_name SafeAreaX
+class_name GodotxSafeArea
 extends Control
 
 # automatically adjust ui to fit inside the display safe area
@@ -66,7 +66,7 @@ func _process(_delta: float) -> void:
 func _get_configuration_warnings() -> PackedStringArray:
 	var warnings: PackedStringArray = []
 	if get_parent() is Container:
-		warnings.append("SafeAreaX should not be a child of a Container node.")
+		warnings.append("GodotxSafeArea should not be a child of a Container node.")
 	return warnings
 
 

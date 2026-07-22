@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cl3hcsng4w7ys"]
 
-[ext_resource type="Script" uid="uid://bkdccw42rxppu" path="res://addons/safe_area_x/safe_area_x.gd" id="1_syuel"]
+[ext_resource type="Script" uid="uid://bkdccw42rxppu" path="res://addons/godotx_safe_area/godotx_safe_area.gd" id="1_syuel"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_syuel"]
 bg_color = Color(0.95843667, 0.32768494, 0.3683044, 1)
@@ -30,7 +30,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_syuel")
 
-[node name="SafeAreaX" type="Control" parent="."]
+[node name="SafeArea" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +40,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_syuel")
 
-[node name="Background" type="Panel" parent="SafeAreaX"]
+[node name="Background" type="Panel" parent="SafeArea"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,7 +49,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8a8pi")
 
-[node name="Text" type="Label" parent="SafeAreaX"]
+[node name="Text" type="Label" parent="SafeArea"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -65,7 +65,7 @@ grow_vertical = 2
 text = "Safe Area"
 label_settings = SubResource("LabelSettings_syuel")
 
-[node name="Top Left Button" type="Button" parent="SafeAreaX"]
+[node name="Top Left Button" type="Button" parent="SafeArea"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
 offset_left = 16.0
@@ -73,7 +73,7 @@ offset_top = 16.0
 offset_right = 80.0
 offset_bottom = 80.0
 
-[node name="Top Right Button" type="Button" parent="SafeAreaX"]
+[node name="Top Right Button" type="Button" parent="SafeArea"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
 anchors_preset = 1
@@ -85,7 +85,7 @@ offset_right = -16.0
 offset_bottom = 80.0
 grow_horizontal = 0
 
-[node name="Bottom Left Button" type="Button" parent="SafeAreaX"]
+[node name="Bottom Left Button" type="Button" parent="SafeArea"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
 anchors_preset = 2
@@ -97,7 +97,7 @@ offset_right = 80.0
 offset_bottom = -16.0
 grow_vertical = 0
 
-[node name="Bottom Right Button" type="Button" parent="SafeAreaX"]
+[node name="Bottom Right Button" type="Button" parent="SafeArea"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 1
 anchors_preset = 3
