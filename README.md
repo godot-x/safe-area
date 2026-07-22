@@ -1,12 +1,12 @@
 <p align="center">
-    <a href="https://github.com/godot-x/safe-area-x" target="_blank" rel="noopener noreferrer">
+    <a href="https://github.com/godot-x/safe-area" target="_blank" rel="noopener noreferrer">
         <img width="300" src="extras/images/logo.png" alt="Safe Area X - Logo">
     </a>
 </p>
 
-# SafeAreaX
+# GodotX Safe Area
 
-SafeAreaX is a lightweight Godot plugin that automatically adapts your UI to fit within the device's **safe area**, preventing overlap with **notches**, **rounded corners**, and **gesture areas** on modern devices.
+GodotX Safe Area is a lightweight Godot plugin that automatically adapts your UI to fit within the device's **safe area**, preventing overlap with **notches**, **rounded corners**, and **gesture areas** on modern devices.
 
 ## Features
 
@@ -17,9 +17,9 @@ SafeAreaX is a lightweight Godot plugin that automatically adapts your UI to fit
 
 ## Installation
 
-1. Copy the `addons/safe_area_x` folder into your Godot project.
+1. Copy the `addons/godotx_safe_area` folder into your Godot project.
 2. Enable the plugin in **Project Settings → Plugins**.
-3. Add the **SafeAreaX** node to your scene and place your UI elements inside it.
+3. Add the **GodotxSafeArea** node to your scene and place your UI elements inside it.
 
 ## Screenshot
 
