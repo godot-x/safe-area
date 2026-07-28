@@ -17,8 +17,8 @@ package:
 	@echo "→ Copying addon..."
 	@cp -a addons $(PACKAGE_NAME)/
 	@echo "→ Copying license and readme..."
-	@cp -a LICENSE $(PACKAGE_NAME)/
-	@cp -a README.md $(PACKAGE_NAME)/
+	@cp -a LICENSE $(PACKAGE_NAME)/addons/$(PACKAGE_NAME)/
+	@cp -a README.md $(PACKAGE_NAME)/addons/$(PACKAGE_NAME)/
 	@echo "→ Creating zip archive..."
 	@rm -f $(PACKAGE_NAME).zip
 	@zip -ry $(PACKAGE_NAME).zip $(PACKAGE_NAME)
