@@ -10,7 +10,7 @@ GodotX Safe Area is a lightweight Godot plugin that automatically adapts your UI
 
 ## Features
 
-- Automatically adjusts margins based on display safe area
+- Automatically adjusts margins on mobile. Desktop windows use only the manual offsets.
 - Supports iPhone and Android cutouts
 - Optional debug overlay to visualize the safe area
 - Easy to integrate with existing UI layouts

@@ -11,29 +11,33 @@ enum SetFromSafeAreaMode {
 	ALWAYS  # continuously update every frame
 }
 
-@export var set_from_safe_area: SetFromSafeAreaMode = SetFromSafeAreaMode.ALWAYS
+@export var set_from_safe_area: SetFromSafeAreaMode = SetFromSafeAreaMode.ALWAYS:
+	set(value):
+		set_from_safe_area = value
+		if is_inside_tree():
+			_refresh_safe_area()
 
 @export_group("Extra Offsets")
 
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var left: int = 0:
 	set(value):
 		left = max(value, 0)
-		_on_manual_offsets_changed()
+		_refresh_safe_area()
 
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var top: int = 0:
 	set(value):
 		top = max(value, 0)
-		_on_manual_offsets_changed()
+		_refresh_safe_area()
 
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var right: int = 0:
 	set(value):
 		right = max(value, 0)
-		_on_manual_offsets_changed()
+		_refresh_safe_area()
 
 @export_custom(PROPERTY_HINT_NONE, "suffix:px") var bottom: int = 0:
 	set(value):
 		bottom = max(value, 0)
-		_on_manual_offsets_changed()
+		_refresh_safe_area()
 
 @export_group("Debug")
 @export var show_safe_area_debug: bool = false:
@@ -54,12 +58,12 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	_refresh_safe_area(true)
-	_update_debug_overlay()
+	set_process(OS.has_feature("mobile") and not Engine.is_editor_hint())
+	_refresh_safe_area()
 
 
 func _process(_delta: float) -> void:
-	if set_from_safe_area == SetFromSafeAreaMode.ALWAYS and not Engine.is_editor_hint():
+	if set_from_safe_area == SetFromSafeAreaMode.ALWAYS:
 		_refresh_safe_area()
 
 
@@ -70,20 +74,10 @@ func _get_configuration_warnings() -> PackedStringArray:
 	return warnings
 
 
-func _on_manual_offsets_changed() -> void:
-	if Engine.is_editor_hint():
+# Desktop safe areas use monitor coordinates, not window-local coordinates.
+func _refresh_safe_area() -> void:
+	if Engine.is_editor_hint() or not OS.has_feature("mobile") or set_from_safe_area == SetFromSafeAreaMode.OFF:
 		_apply_offsets([left, top, right, bottom])
-	else:
-		_refresh_safe_area(true)
-
-
-# compute offsets based on safe area + manual extras
-func _refresh_safe_area(force: bool = false) -> void:
-	if Engine.is_editor_hint():
-		_apply_offsets([left, top, right, bottom])
-		return
-
-	if set_from_safe_area == SetFromSafeAreaMode.OFF and not force:
 		return
 
 	var window_size := DisplayServer.window_get_size()
